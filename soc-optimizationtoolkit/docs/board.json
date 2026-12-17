@@ -5719,6 +5719,19 @@
       ],
       "title": "The connection bar switches the active connection while an onboarding change is running, dropping its result",
       "detail": "FOUND 2026-11-19 in review round 1 of [[AZR-147]]. The connection picker in the top bar (App.tsx handleSelectProfile, on every screen including Azure Native Source Onboarding) switches the active connection with no busy check. The onboarding screen is keyed on the active connection, so a switch while a deploy, grant, Cribl source create or removal is running remounts it: the running flow's state and result are dropped part-way, and the stored client secret is cleared under it. AZR-147 refuses this for the switch from All tenants (operation-busy.ts registry, scoped to the page); the connection bar predates it and has the same gap, on main before AZR-147. FIX: lift the operation-busy registry to the shell (or expose the page's) and have the connection bar refuse, or ask, while a change is running, with the change's own words - pin it with a running change and a bar switch."
+    },
+    {
+      "id": "DBT-317",
+      "epic": "DBT",
+      "feature": "DBT-F2",
+      "type": "bug",
+      "status": "done",
+      "priority": "now",
+      "settled": "settled",
+      "dependsOn": [],
+      "title": "Acceptable Use Agreement soft-locks when the body stops scrolling after mount: Accept stays disabled with no scrollbar",
+      "detail": "FOUND 2026-12-17 installing 1.13.41 on a Cribl.Cloud leader. AuaGate (packages/ui/src/frame/aua-gate.tsx) enables Accept on scroll-to-bottom, and measures 'already fully visible' ONCE on mount. .gate-card is capped at 80vh; inside the Cribl app iframe the viewport settles after mount, so the body was scrollable when measured and fits afterwards. No scrollbar means no scroll event, so Accept stays disabled and the hint keeps saying 'Scroll to the bottom to continue.' with nothing to scroll: the app is unusable on first launch. FIX: re-measure whenever the body or its content resizes (ResizeObserver) and on window resize, not only on mount; pin it with a body that becomes unscrollable after mount. DONE 2026-12-17 (pins): AuaGate re-measures on mount, on window resize, and via a ResizeObserver on the body and each of its children; reviewed stays latched once set. aua-gate.dom.test.tsx pins four cases with stubbed layout: still scrollable keeps Accept disabled, fits on mount enables it, and the body becoming unscrollable after mount enables it through the observer and, with no ResizeObserver, through a window resize (mutation: the mount-only effect fails both resize pins). Shipped in 1.13.42. Unverified live.",
+      "verified": "pins"
     }
   ],
   "features": [
