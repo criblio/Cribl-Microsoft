@@ -8,6 +8,26 @@ is harder to forget to update than a directory that has to be remembered.
 
 ---
 
+## 1.13.42
+
+Packages 1.13.8 to 1.13.42, the per-PR versions since 1.13.7.
+
+**The Acceptable Use Agreement no longer locks you out (DBT-317).** On a Cribl.Cloud leader the agreement could open with I Accept disabled and nothing to scroll: the app checked only once, on load, whether the text fitted, and the Cribl iframe settles its height after that. The check now runs again whenever the window or the agreement resizes, so a fully visible agreement can always be accepted.
+
+**Azure Native Source Onboarding automates more sources (AZR-98, AZR-99, AZR-36).** The app creates the subscription diagnostic setting that streams the Activity Log to the chosen Event Hub, the tenant diagnostic setting that streams Entra ID sign-in and audit categories, and a Listen rule with a dedicated consumer group for the Cribl Event Hub source. Defender alerts and the Activity Log can be routed to Cribl Lake (AZR-35).
+
+**Remove what onboarding created (AZR-105, AZR-141).** Every object the onboarding screen creates - Cribl sources, the Lake route objects, the diagnostic settings - can be removed, and paused where that applies. A blank recorded rule no longer matches a setting that sends to no Event Hub on removal (DBT-307).
+
+**One onboarding screen (AZR-147, AZR-107, AZR-100).** Tenant Logging Gaps is folded into Azure Native Source Onboarding, which opens with a read-only tenant inventory for Entra ID, Activity Log and Defender for Cloud and has a single source chooser instead of two that could disagree.
+
+**Change requests ask for what Azure needs (AZR-81 to AZR-88, AZR-143).** The requested grants are narrowed and measured - for example Log Analytics Contributor at the workspace rather than the resource group - and the Cribl principal follows one rule. The Data Receiver grant added in 1.13.35 was removed again in 1.13.37.
+
+**More capabilities are measured (CAP-2 to CAP-5, CAP-10, CAP-11).** Policy, identity, incident and Graph capabilities, and Activity Log settings, are probed rather than assumed.
+
+**Data Volume Inventory (MIG-33).** Licence counts on the card face and 30-day totals, billable versus allowance.
+
+**Fixes.** Wiring a source no longer risks replacing a worker group's whole routes table with only the app's routes (DBT-301). Opening a folded section takes one click and folds the open one (DBT-256, DBT-257). Onboard and Batch refuse to run while the options read is unreadable, five more KV calls report a refused read or write instead of swallowing it, and the capture warning reads the filter's boolean structure (DBT-180, DBT-181, DBT-188, DBT-190). The live flow on Cribl.Cloud is measured (AZR-95), and the Blob lane signs in as the Cribl principal (AZR-66).
+
 ## 1.13.7
 
 Packages 1.13.1 to 1.13.7, the per-PR versions since 1.13.0 (versions now rise with every merge to main; DBT-299).
